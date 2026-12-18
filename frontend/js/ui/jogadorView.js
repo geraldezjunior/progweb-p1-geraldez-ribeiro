@@ -18,13 +18,17 @@ const el = {
   tentar: $('#jogadores-tentar'),
   sucesso: $('#jogadores-sucesso'),
   tbody: $('#jogadores-tbody'),
+  listaTitulo: $('#jogadores-lista-titulo'),
 };
 
-function criarBotao(texto, classe, acao, id) {
+// rotulo: nome acessível completo ("Remover jogador joao123"). Sem ele o leitor de
+// tela anuncia "Editar, Remover, Editar, Remover…" sem dizer de qual linha é cada um.
+function criarBotao(texto, classe, acao, id, rotulo) {
   const botao = document.createElement('button');
   botao.type = 'button';
   botao.className = `btn btn-sm ${classe}`;
   botao.textContent = texto;
+  botao.setAttribute('aria-label', rotulo);
   botao.dataset.acao = acao;
   botao.dataset.id = id;
   return botao;
@@ -43,8 +47,8 @@ function criarLinha(jogador, totalPersonagens, editandoId) {
   const acoes = document.createElement('td');
   acoes.className = 'text-end text-nowrap';
   acoes.append(
-    criarBotao('Editar', 'btn-outline-secondary me-1', 'editar', jogador.id),
-    criarBotao('Remover', 'btn-outline-danger', 'remover', jogador.id),
+    criarBotao('Editar', 'btn-outline-secondary me-1', 'editar', jogador.id, `Editar jogador ${jogador.nick}`),
+    criarBotao('Remover', 'btn-outline-danger', 'remover', jogador.id, `Remover jogador ${jogador.nick}`),
   );
   tr.append(acoes);
   return tr;
@@ -97,6 +101,12 @@ export function avisar(mensagem, tipo) {
 
 export function ocupado(sim) {
   el.salvar.disabled = sim;
+}
+
+// Depois de remover, a linha (e o botão que tinha o foco) deixa de existir.
+// Sem isto o foco cai no <body> e o próximo Tab recomeça do topo da página.
+export function focarLista() {
+  el.listaTitulo.focus();
 }
 
 export function ligarEventos({ aoSalvar, aoEditar, aoRemover, aoCancelar, aoRecarregar }) {

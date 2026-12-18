@@ -84,6 +84,7 @@ jogadorView.ligarEventos({
         personagens.set({ filtroJogadorId: null });
         await carregarPersonagens();
       }
+      jogadorView.focarLista(); // a linha sumiu: o foco vai para o título da lista
     } catch (erro) {
       // 409: jogador ainda tem personagens
       jogadorView.avisar(erro.message, 'danger');
@@ -145,6 +146,7 @@ personagemView.ligarEventos({
       personagemView.avisar('Personagem removido.', 'success');
       if (personagens.get().editando?.id === id) personagens.set({ editando: null });
       await carregarPersonagens();
+      personagemView.focarLista(); // a linha sumiu: o foco vai para o título da lista
     } catch (erro) {
       personagemView.avisar(erro.message, 'danger');
     }
