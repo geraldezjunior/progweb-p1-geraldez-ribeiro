@@ -8,8 +8,20 @@ import { ErroHttp } from './utils/erro.js';
 
 const app = express();
 
-// CORS antes das rotas: libera o front servido na porta 5500.
-app.use(cors({ origin: ['http://localhost:5500', 'http://127.0.0.1:5500'] }));
+// CORS antes das rotas: libera o front do Projeto 1 (5500) e o do Projeto 2 (Vite: 5173 e 4173).
+// A origem publicada vem da variável CORS_ORIGIN (uma ou mais, separadas por vírgula).
+// O navegador envia a origem sem barra no final, por isso a barra é retirada aqui.
+const origensLocais = [
+  'http://localhost:5500',
+  'http://127.0.0.1:5500',
+  'http://localhost:5173',
+  'http://localhost:4173',
+];
+const origensPublicadas = (process.env.CORS_ORIGIN ?? '')
+  .split(',')
+  .map((origem) => origem.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+app.use(cors({ origin: [...origensLocais, ...origensPublicadas] }));
 app.use(express.json());
 app.use(logger);
 

@@ -4,6 +4,9 @@
   "description": "API bancária em camadas (S3)",
   "main": "server.js",
   "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "dev": "node --watch server.js",
     "start": "node server.js"
